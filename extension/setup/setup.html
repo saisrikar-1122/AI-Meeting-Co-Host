@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup AI Meeting Co-Host</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <img src="../icons/icon-48.png" alt="Logo" class="logo">
+        <h1>Welcome to AI Co-Host</h1>
+      </header>
+      
+      <div class="steps-container">
+        <!-- Step 1: Welcome -->
+        <div id="step-1" class="step active">
+          <h2>Your AI Assistant for Google Meet</h2>
+          <p>This extension automatically monitors your meetings and answers questions based on your uploaded documents.</p>
+          <ul class="feature-list">
+            <li>🎙️ Real-time transcription analysis</li>
+            <li>📚 Custom knowledge base integration</li>
+            <li>💬 Auto-responses in Meet chat</li>
+          </ul>
+          <button class="btn btn-primary" id="btn-next-1">Get Started</button>
+        </div>
+
+        <!-- Step 2: Configure -->
+        <div id="step-2" class="step">
+          <h2>Configure Backend</h2>
+          <p>Enter the URL of your AI Co-Host backend server.</p>
+          
+          <div class="input-group">
+            <input type="url" id="backend-url" value="http://127.0.0.1:7341" required>
+          </div>
+          
+          <div id="connection-status" class="status-msg"></div>
+          
+          <div class="actions">
+            <button class="btn btn-secondary" id="btn-back-2">Back</button>
+            <button class="btn btn-primary" id="btn-test">Test Connection</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div id="step-3" class="step">
+          <div class="success-icon">✓</div>
+          <h2>Setup Complete!</h2>
+          <p>You are now ready to use the AI Meeting Co-Host.</p>
+          <p class="hint">Join a Google Meet and click the extension icon to start the assistant.</p>
+          <button class="btn btn-primary" id="btn-finish">Close Setup</button>
+        </div>
+      </div>
+      
+      <div class="step-indicators">
+        <span class="indicator active"></span>
+        <span class="indicator"></span>
+        <span class="indicator"></span>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Meeting Co-Host</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="theme-dark">
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="logo-area">
+        <img src="../icons/icon-48.png" alt="AI Co-Host Logo" class="logo" onerror="this.style.display='none'">
+        <h1>AI Co-Host</h1>
+      </div>
+      <button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☀️</button>
+    </header>
+
+    <!-- Connection status bar -->
+    <div class="status-bar">
+      <div class="status-indicator">
+        <span id="status-dot" class="dot inactive" aria-hidden="true"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </div>
+
+    <!-- Meeting Stats -->
+    <section class="card" aria-labelledby="meeting-status-heading">
+      <h2 id="meeting-status-heading">Meeting Status</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">AI Status</span>
+          <span id="ai-status" class="stat-value ai-status-idle">Idle</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Answered</span>
+          <span id="questions-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Pending</span>
+          <span id="pending-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Documents</span>
+          <span id="docs-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">🎙 Transcript Lines</span>
+          <span id="voice-lines-count" class="stat-value">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Base / Documents -->
+    <section class="card" aria-labelledby="kb-heading">
+      <div class="section-header">
+        <h2 id="kb-heading">Knowledge Base</h2>
+        <button id="clear-docs-btn" class="btn-text" aria-label="Clear all documents">Clear</button>
+      </div>
+      <!-- File upload drop zone -->
+      <div
+        id="upload-area"
+        class="upload-area"
+        role="button"
+        tabindex="0"
+        aria-label="Click or drag files to upload documents"
+      >
+        <input
+          type="file"
+          id="file-upload"
+          multiple
+          hidden
+          accept=".pdf,.docx,.pptx,.txt,.md,.markdown"
+          aria-hidden="true"
+        >
+        <span class="upload-icon">📂</span>
+        <p>Click or drag files here</p>
+        <p class="upload-hint">PDF · DOCX · PPTX · TXT · Markdown</p>
+      </div>
+      <div id="upload-progress" class="upload-progress" style="display:none;">
+        <div class="progress-bar"></div>
+        <span>Uploading…</span>
+      </div>
+      <ul id="doc-list" class="doc-list" aria-label="Uploaded documents">
+        <li class="empty">No documents uploaded</li>
+      </ul>
+    </section>
+
+    <!-- Pending Questions -->
+    <section class="card" aria-labelledby="pending-heading">
+      <h2 id="pending-heading">Pending Questions</h2>
+      <ul id="pending-list" class="pending-list" aria-label="Unanswered questions">
+        <li class="empty">No pending questions</li>
+      </ul>
+    </section>
+
+    <!-- Assistant Controls -->
+    <div class="controls">
+      <button id="start-btn" class="btn btn-primary" aria-label="Start AI assistant">
+        ▶ Start Assistant
+      </button>
+      <button id="stop-btn" class="btn btn-danger" style="display:none;" aria-label="Stop AI assistant">
+        ■ Stop Assistant
+      </button>
+    </div>
+
+    <!-- Recent Activity -->
+    <section class="recent-activity" aria-labelledby="activity-heading">
+      <h3 id="activity-heading">Recent Activity</h3>
+      <ul id="activity-list" class="activity-list" aria-label="Recent activity log">
+        <li class="empty">No recent activity</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <a href="#" id="settings-link" aria-label="Open settings">⚙ Settings</a>
+      <span class="version">v1.0.0</span>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "AI Meeting Co-Host",
+  "version": "1.0.1",
+  "description": "AI-powered co-host for Google Meet. Automatically answers participant questions using your meeting documents and live transcript.",
+  "permissions": ["storage", "tabs", "scripting", "notifications", "activeTab", "alarms", "clipboardWrite", "clipboardRead", "microphone"],
+  "host_permissions": ["https://meet.google.com/*", "<all_urls>"],
+  "background": { "service_worker": "background/service_worker.js", "type": "module" },
+  "action": { "default_popup": "popup/popup.html", "default_title": "AI Meeting Co-Host" },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": [
+        "utils/question_detector.js",
+        "utils/dedup_tracker.js",
+        "content/caption_observer.js",
+        "content/chat_monitor.js",
+        "content/chat_poster.js",
+        "content/voice_transcriber.js",
+        "content/meet_injector.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://app.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://*.webex.com/*",
+        "https://meet.jit.si/*",
+        "https://*.jitsi.net/*"
+      ],
+      "js": ["content/voice_transcriber.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "web_accessible_resources": [{
+    "resources": ["icons/*", "setup/*", "settings/*"],
+    "matches": ["<all_urls>"]
+  }]
+}
